@@ -11,7 +11,7 @@ const VALID: DonationConfig = {
   iban: 'BE68 5390 0754 7034',
   bic: 'GEBABEBB',
   paymentLink: 'https://example.com/pay',
-  reference: 'Don + ton nom',
+  reference: DONATION_CONFIG.reference,
 };
 
 describe('Don', () => {
@@ -51,7 +51,7 @@ describe('Don', () => {
       expect(text()).toContain('ASBL Mille Idées');
       expect(text()).toContain('BE68 5390 0754 7034');
       expect(text()).toContain('GEBABEBB');
-      expect(text()).toContain('Don + ton nom');
+      expect(text()).toContain('Don + « Nom du projet si spécifique » + ton nom');
       expect(el.querySelector('app-epc-qr')).not.toBeNull();
       const link = Array.from(el.querySelectorAll('a')).find(a => a.textContent?.includes('Payer par Bancontact ou carte'))!;
       expect(link.getAttribute('href')).toBe('https://example.com/pay');
@@ -109,9 +109,27 @@ describe('Don', () => {
       expect(qrPayload()).toBe('BCD\n002\n1\nSCT\nGEBABEBB\nASBL Mille Idées\nBE68539007547034\nEUR12.50\n\n\nDon Sarah');
     });
 
-    it('puts the donor name in the remittance caption', () => {
+    it('shows "Communication" only once, right under the QR code, with the expected format', () => {
+      const transfer = el.querySelector('.transfer')!;
+      const occurrences = (transfer.textContent ?? '').match(/Communication/g) ?? [];
+      expect(occurrences.length).toBe(1);
+      expect(Array.from(el.querySelectorAll('dt')).map(dt => dt.textContent?.trim())).not.toContain('Communication');
+      const line = el.querySelector('figure.qr > figcaption .qr-reference')!;
+      expect(line.textContent?.replace(/\s/g, ' ')).toBe('Communication : Don + « Nom du projet si spécifique » + ton nom');
+    });
+
+    it('keeps the donor name in the QR remittance and its accessible label, not in the visible format line', () => {
       type('Ton nom (facultatif)', 'Sarah');
-      expect(caption()).toContain('Communication : Don Sarah');
+      expect(qrPayload().split('\n')[10]).toBe('Don Sarah');
+      expect(el.querySelector('app-epc-qr svg')!.getAttribute('aria-label')).toContain('Communication : Don Sarah');
+      expect(caption()).not.toContain('Don Sarah');
+    });
+
+    it('ends the intro with a heart hidden from screen readers, as a text glyph', () => {
+      const heart = el.querySelector('.lead .heart')!;
+      expect(heart.getAttribute('aria-hidden')).toBe('true');
+      expect(heart.textContent).toBe('\u2665\uFE0E');
+      expect(el.querySelector('.lead')!.textContent).toContain('montés par et pour les jeunes de Bruxelles.');
     });
 
     it('copies the IBAN and announces it', async () => {

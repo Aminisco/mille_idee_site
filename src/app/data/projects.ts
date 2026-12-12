@@ -12,6 +12,8 @@ export interface Project {
   type: ProjectType;
   /** ISO, le jour 01 veut dire « mois entier » */
   date: string;
+  /** Période affichée à la place de la date (ex. « 2025-2026 ») ; `date` ne sert alors qu'au tri */
+  period?: string;
   /** Version courte, pour l'accueil */
   summary: string;
   description: string;
@@ -32,51 +34,33 @@ export const PROJECTS: Project[] = [
   {
     slug: 'basket',
     title: 'Basket',
-    tag: 'sport', // TODO tag à valider
+    tag: 'sport',
     type: 'projet',
-    date: '2026-11-01', // TODO date réelle
-    summary: 'TODO résumé (1 phrase)',
-    description: 'TODO description (2-3 phrases : quoi, avec qui, quand)',
+    date: '2026-07-01',
+    summary: 'Atelier découverte «\u00a0basket-ball\u00a0», ouvert à tous les niveaux.',
+    description: 'Atelier découverte «\u00a0basket-ball\u00a0», ouvert à tous les niveaux.',
     doodle: 'illustrations/huddle.svg',
   },
   {
     slug: 'foot',
-    title: 'Foot',
-    tag: 'sport', // TODO tag à valider
+    title: 'Football',
+    tag: 'sport',
     type: 'projet',
-    date: '2026-11-01', // TODO date réelle
-    summary: 'TODO résumé (1 phrase)',
-    description: 'TODO description (2-3 phrases : quoi, avec qui, quand)',
+    date: '2026-05-01',
+    summary: "Activité de fin d'année scolaire, tournoi de football organisé avec nos jeunes.",
+    description: "Activité de fin d'année scolaire, tournoi de football organisé avec nos jeunes.",
     doodle: 'illustrations/megaphone.svg',
   },
   {
-    slug: 'visite-historique-bruxelles',
-    title: 'Visite historique de Bruxelles',
-    tag: 'citoyen', // TODO tag à valider
-    type: 'projet',
-    date: '2026-11-01', // TODO date réelle
-    summary: 'TODO résumé (1 phrase)',
-    description: 'TODO description (2-3 phrases : quoi, avec qui, quand)',
-    doodle: 'illustrations/panorama.svg',
-  },
-  {
-    slug: 'ateliers-ecriture',
-    title: "Ateliers d'écriture",
-    tag: 'citoyen', // TODO tag à valider
-    type: 'atelier',
-    date: '2026-11-01', // TODO date réelle
-    summary: 'TODO résumé (1 phrase)',
-    description: 'TODO description (2-3 phrases : quoi, avec qui, quand)',
-    doodle: 'illustrations/atelier.svg',
-  },
-  {
     slug: 'atelier-ecriture-canada',
-    title: "Atelier d'écriture : projet Canada",
-    tag: 'citoyen', // TODO tag à valider
+    title: "Ateliers d'écriture : projet Canada",
+    tag: 'citoyen',
     type: 'atelier',
-    date: '2026-11-01', // TODO date réelle
-    summary: 'TODO résumé (1 phrase)',
-    description: 'TODO description (2-3 phrases : quoi, avec qui, quand)',
+    // Sert au tri seulement : la page affiche `period` à la place de cette date
+    date: '2025-09-01',
+    period: '2025-2026',
+    summary: "Ateliers d'espace collectif mis en place pour que les jeunes puissent être pleinement acteurs du projet Canada auquel ils veulent prendre part.",
+    description: "Ateliers d'espace collectif mis en place pour que les jeunes puissent être pleinement acteurs du projet Canada auquel ils veulent prendre part. Chacun produit des textes et soumet des idées à la création du projet, sous l'encadrement des intervenants.",
     doodle: 'illustrations/plane.svg',
   },
   {
@@ -195,6 +179,11 @@ export function formatProjectDate(iso: string): string {
   const [year, month, day] = iso.split('-').map(Number);
   const label = day === 1 ? `${MONTHS[month - 1]} ${year}` : `${day} ${MONTHS[month - 1]} ${year}`;
   return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+/** Libellé affiché : la période si le projet en a une, sinon la date formatée */
+export function projectDateLabel(project: Pick<Project, 'date' | 'period'>): string {
+  return project.period ?? formatProjectDate(project.date);
 }
 
 export function findProject(slug: string): Project {

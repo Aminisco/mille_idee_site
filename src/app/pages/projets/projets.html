@@ -47,9 +47,13 @@
       </div>
 
       <p class="project-meta">
-        <time [attr.datetime]="project.date">{{ formatDate(project.date) }}</time>
-        @if (isUpcoming(project.date)) {
-          <span class="upcoming">À venir</span>
+        @if (project.period) {
+          <span class="project-period">{{ project.period }}</span>
+        } @else {
+          <time [attr.datetime]="project.date">{{ formatDate(project.date) }}</time>
+          @if (isUpcoming(project.date)) {
+            <span class="upcoming">À venir</span>
+          }
         }
         <span class="project-tag">{{ tagLabel(project) }}</span>
       </p>

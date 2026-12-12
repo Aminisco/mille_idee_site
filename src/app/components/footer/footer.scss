@@ -29,9 +29,13 @@
   align-items: flex-start;
   gap: 18px;
 
-  p { max-width: 340px; }
-
   a { text-decoration-thickness: 1px; }
+}
+
+.footer-id-text {
+  display: grid;
+  gap: 10px;
+  max-width: 340px;
 }
 
 .footer-logo {

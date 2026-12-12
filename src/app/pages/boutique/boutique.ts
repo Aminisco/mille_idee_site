@@ -36,7 +36,6 @@ export class Boutique {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('orderDialog');
 
   protected readonly formatPrice = formatPrice;
-  protected readonly shapes = ['shape-pebble', 'shape-leaf', 'shape-arch'];
 
   protected readonly selected = signal<Product | null>(null);
   protected readonly sending = signal(false);

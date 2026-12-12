@@ -30,6 +30,12 @@
   font-size: 21px;
 }
 
+// Cœur en glyphe texte (pas d'emoji), couleur brique du thème
+.heart {
+  color: var(--red);
+  font-family: system-ui, sans-serif;
+}
+
 .soon {
   max-width: 640px;
   padding: 20px 24px;

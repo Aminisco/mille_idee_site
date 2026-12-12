@@ -1,14 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { Product } from '../../data/products';
+import { Product, PRODUCTS } from '../../data/products';
 import { Boutique, ORDER_SUBMITTER, SHOP_PRODUCTS } from './boutique';
 import { OrderPayload } from './order';
 
 const PRODUCTS_FIXTURE: Product[] = [
-  { slug: 'bic-1', name: 'TODO nom du bic 1', price: null, photo: null },
-  { slug: 'bic-2', name: 'TODO nom du bic 2', price: null, photo: null, paymentLink: 'https://pay.example.com/bic-2' },
-  { slug: 'bic-3', name: 'TODO nom du bic 3', price: null, photo: null },
+  { slug: 'bic-1', name: 'Bic test 1', price: null, photo: null },
+  { slug: 'bic-2', name: 'Bic test 2', price: null, photo: null, paymentLink: 'https://pay.example.com/bic-2' },
+  { slug: 'bic-3', name: 'Bic test 3', price: null, photo: null },
 ];
 
 describe('Boutique', () => {
@@ -55,9 +55,34 @@ describe('Boutique', () => {
     await setup();
     const items = el.querySelectorAll('.product');
     expect(items.length).toBe(3);
-    expect(items[0].querySelector('h2')?.textContent).toContain('TODO nom du bic 1');
+    expect(items[0].querySelector('h2')?.textContent).toContain('Bic test 1');
     expect(items[0].textContent).toContain('Prix à venir');
     expect(orderButtons().map(b => b.textContent?.trim())).toEqual(['Commander', 'Commander', 'Commander']);
+  });
+
+  it('shows the real catalogue: one blue pen, price to come, two empty frames and no placeholder text', async () => {
+    await setup(PRODUCTS);
+    const items = el.querySelectorAll('.product');
+    expect(items.length).toBe(1);
+    expect(items[0].querySelector('h2')?.textContent?.trim()).toBe('Bic Mille Idées bleu métallique');
+    expect(items[0].querySelector('.price')?.textContent?.trim()).toBe('Prix à venir');
+    const frames = items[0].querySelectorAll('.product-media .frame');
+    expect(frames.length).toBe(2);
+    expect(Array.from(frames).every(f => f.getAttribute('aria-hidden') === 'true' && f.textContent?.trim() === '')).toBeTrue();
+    expect(items[0].querySelector('.product-poster')).not.toBeNull();
+    expect(el.textContent).not.toMatch(/TODO|à venir.*photo|photo à venir/i);
+  });
+
+  it('shows the photo and the poster when they are provided', async () => {
+    await setup([{
+      slug: 'bic', name: 'Bic', price: 2, paymentLink: undefined,
+      photo: { src: 'assets/photos/boutique/bic.webp', alt: 'Le bic posé sur une table' },
+      poster: { src: 'assets/photos/boutique/affiche.webp', alt: 'Affiche de la vente des bics' },
+    }]);
+    const imgs = Array.from(el.querySelectorAll<HTMLImageElement>('.product-media img'));
+    expect(imgs.map(i => i.alt)).toEqual(['Le bic posé sur une table', 'Affiche de la vente des bics']);
+    expect(imgs[1].classList).toContain('product-poster');
+    expect(el.querySelectorAll('.product-media .frame').length).toBe(0);
   });
 
   it('opens a labelled dialog titled with the product name', async () => {
@@ -66,7 +91,7 @@ describe('Boutique', () => {
     fixture.detectChanges();
     expect(dialog().open).toBeTrue();
     const title = el.querySelector('dialog h2')!;
-    expect(title.textContent).toContain('TODO nom du bic 1');
+    expect(title.textContent).toContain('Bic test 1');
     expect(dialog().getAttribute('aria-labelledby')).toBe(title.id);
     const visible = Array.from(el.querySelectorAll<HTMLInputElement>('dialog input, dialog textarea')).filter(i => i.name !== 'bot-field');
     expect(visible.length).toBe(4);
@@ -104,7 +129,7 @@ describe('Boutique', () => {
     fixture.detectChanges();
     expect(submit).toHaveBeenCalledTimes(1);
     expect(submit.calls.mostRecent().args[0]).toEqual({
-      produit: 'TODO nom du bic 1', nom: 'Sarah', email: 'sarah@example.com', quantite: 2, remarque: 'Bleu', 'bot-field': '',
+      produit: 'Bic test 1', nom: 'Sarah', email: 'sarah@example.com', quantite: 2, remarque: 'Bleu', 'bot-field': '',
     });
     expect(submitBtn().disabled).toBeTrue();
     resolve();
@@ -306,7 +331,7 @@ describe('Boutique', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(dialog().textContent).not.toContain('Merci !');
-    expect(dialog().textContent).toContain('Commander : TODO nom du bic 2');
+    expect(dialog().textContent).toContain('Commander : Bic test 2');
     expect(submitBtn().disabled).toBeFalse();
   });
 });

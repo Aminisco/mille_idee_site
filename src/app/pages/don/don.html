@@ -2,7 +2,7 @@
   <section class="intro">
     <div class="intro-text">
       <h1>Faire un <span class="marker">don</span></h1>
-      <p class="lead">Ton don finance nos prochains projets, montés par et pour les jeunes de Bruxelles.</p>
+      <p class="lead">Ton don finance nos prochains projets, montés par et pour les jeunes de Bruxelles. <span class="heart" aria-hidden="true">&#x2665;&#xFE0E;</span></p>
     </div>
     <img class="intro-doodle" src="illustrations/icon_hands.svg" alt="" width="100" height="110">
   </section>
@@ -36,10 +36,6 @@
             <dd>{{ displayBic }}</dd>
           </div>
         }
-        <div class="row">
-          <dt>Communication</dt>
-          <dd>{{ config.reference }}</dd>
-        </div>
       </dl>
       <p class="copy-status" aria-live="polite">{{ copyMessage() }}</p>
 
@@ -79,7 +75,7 @@
           <app-epc-qr [payload]="payload()" [label]="qrLabel()" />
           <figcaption class="qr-caption">
             <span>Montant : {{ amountText() }}</span>
-            <span>Communication : {{ remittance() }}</span>
+            <span class="qr-reference">Communication : {{ config.reference }}</span>
           </figcaption>
         </figure>
       </div>

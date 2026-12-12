@@ -4,19 +4,29 @@
 </section>
 
 <ul class="products">
-  @for (product of products; track product.slug; let i = $index) {
+  @for (product of products; track product.slug) {
     <li class="product">
+      <!-- Photo du produit (4:3) et affiche de la vente (3:4) ; un cadre vide tient leur place en attendant -->
       <div class="product-media">
         @if (product.photo; as photo) {
           <img
-            class="photo"
-            [class]="shapes[i % shapes.length]"
+            class="photo product-photo"
             [src]="photo.src"
             [alt]="photo.alt"
-            width="600" height="600"
+            width="800" height="600"
             loading="lazy">
         } @else {
-          <div class="placeholder" aria-hidden="true">Photo à venir</div>
+          <div class="frame product-photo" aria-hidden="true"></div>
+        }
+        @if (product.poster; as poster) {
+          <img
+            class="photo product-poster"
+            [src]="poster.src"
+            [alt]="poster.alt"
+            width="600" height="800"
+            loading="lazy">
+        } @else {
+          <div class="frame product-poster" aria-hidden="true"></div>
         }
       </div>
       <h2>{{ product.name }}</h2>

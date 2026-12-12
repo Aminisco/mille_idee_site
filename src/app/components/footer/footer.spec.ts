@@ -33,4 +33,26 @@ describe('Footer', () => {
     expect(links.map(a => a.getAttribute('href'))).toEqual(
       ['/projets', '/projets#ateliers', '/asbl', '/boutique', '/don', '/contact']);
   });
+
+  it('links the meeting address to Google Maps in a new tab, and says so to screen readers', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const sentence = Array.from(el.querySelectorAll('p')).find(p => p.textContent?.includes('Nous nous retrouvons au'))!;
+    expect(sentence).withContext('phrase du lieu de rendez-vous').toBeTruthy();
+    expect(sentence.textContent?.replace(/\s+/g, ' ')).toContain("1030 Schaerbeek (s'ouvre dans un nouvel onglet) les jours d'ateliers/projets.");
+    const map = sentence.querySelector<HTMLAnchorElement>('a')!;
+    expect(map.getAttribute('href')).toMatch(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=.*Eisenhower\+132/);
+    expect(map.getAttribute('target')).toBe('_blank');
+    expect(map.getAttribute('rel')?.split(' ')).toContain('noopener');
+    expect(map.querySelector('.sr-only')?.textContent).toBe(" (s'ouvre dans un nouvel onglet)");
+  });
+
+  it('ends the address block with a "contactez-nous" link to /contact', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const sentence = Array.from(el.querySelectorAll('.footer-id p')).find(p => p.textContent?.includes('Pour en savoir plus'))!;
+    expect(sentence?.textContent?.trim()).toBe('Pour en savoir plus, contactez-nous.');
+    const link = sentence.querySelector('a')!;
+    expect(link.textContent).toBe('contactez-nous');
+    expect(link.getAttribute('href')).toBe('/contact');
+    expect(link.getAttribute('target')).toBeNull();
+  });
 });
