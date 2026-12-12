@@ -1,0 +1,37 @@
+:host { display: block; }
+
+// Page de texte : une colonne lisible, les titres et liens du site, rien de plus
+// La marge --pad-x se calcule sur toute la largeur : pas de max-width ici, seulement sur les paragraphes
+.legal {
+  padding: 48px var(--pad-x) 88px;
+
+  h1 {
+    font-size: clamp(44px, 5.6vw, 76px);
+    line-height: 1;
+  }
+
+  h2 {
+    margin-top: 40px;
+    font-size: clamp(24px, 2.4vw, 30px);
+    // Le -2px global vise les grands titres : à cette taille, il colle les mots
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    max-width: 720px;
+    margin-top: 14px;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  .lead {
+    margin-top: 26px;
+    font-size: 20px;
+  }
+
+  .updated {
+    margin-top: 40px;
+    font-size: 15px;
+    color: var(--grey);
+  }
+}

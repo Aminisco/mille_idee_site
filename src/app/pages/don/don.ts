@@ -22,6 +22,8 @@ export class Don {
 
   protected readonly ibanReady = !isPlaceholder(this.config.iban) && isValidIban(this.config.iban);
   protected readonly paymentReady = !isPlaceholder(this.config.paymentLink) && isHttpsUrl(this.config.paymentLink);
+  // Hôte affiché sous le bouton, pour que le donateur reconnaisse la vraie page de paiement
+  protected readonly paymentHost = this.paymentReady ? new URL(this.config.paymentLink).hostname : '';
   protected readonly bicShown = !isPlaceholder(this.config.bic) && isValidBic(this.config.bic);
   protected readonly displayBic = normalizeBic(this.config.bic);
   protected readonly displayIban = formatIban(this.config.iban);

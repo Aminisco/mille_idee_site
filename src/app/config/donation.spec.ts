@@ -18,6 +18,13 @@ describe('DONATION_CONFIG', () => {
     expect(isPlaceholder(DONATION_CONFIG.paymentLink) || isHttpsUrl(DONATION_CONFIG.paymentLink)).toBeTrue();
   });
 
+  it('sends card and Bancontact donors to the Mollie payment link', () => {
+    const url = new URL(DONATION_CONFIG.paymentLink);
+    expect(url.protocol).toBe('https:');
+    expect(url.hostname).toBe('payment-links.mollie.com');
+    expect(url.pathname).toBe('/payment/nGBa6F5qtseHzt4KgzCGt');
+  });
+
   it('names the holder', () => {
     expect(DONATION_CONFIG.holder).toBe('ASBL Mille Idées');
   });

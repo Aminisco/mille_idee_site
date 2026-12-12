@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { Contact } from './contact';
 
@@ -8,7 +9,8 @@ describe('Contact', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Contact]
+      imports: [Contact],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 
@@ -19,6 +21,13 @@ describe('Contact', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('links to the privacy page right under the form', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const note = el.querySelector('form + .privacy-note');
+    expect(note).withContext('note after the form').not.toBeNull();
+    expect(note!.querySelector('a')?.getAttribute('href')).toBe('/confidentialite');
   });
 
   it('shows every error and marks the fields invalid when the empty form is submitted', () => {

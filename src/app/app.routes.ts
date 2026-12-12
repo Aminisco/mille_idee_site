@@ -6,6 +6,7 @@ import { ProjectsComponent } from './pages/projets/projets';
 import { Don } from './pages/don/don';
 import { Boutique } from './pages/boutique/boutique';
 import { NotFound } from './pages/not-found/not-found';
+import { Confidentialite } from './pages/confidentialite/confidentialite';
 
 // Les descriptions apparaissent sous le titre dans Google et dans les aperçus de partage (~155 caractères max)
 export const routes: Routes = [
@@ -49,7 +50,7 @@ export const routes: Routes = [
     component: Don,
     title: 'Faire un don · Mille Idées, asbl de jeunes à Bruxelles',
     data: {
-      description: 'Soutiens les projets des jeunes de Bruxelles : don par virement ou QR code à scanner avec ton appli bancaire.',
+      description: 'Soutiens les projets des jeunes de Bruxelles : don par Bancontact, carte, virement ou QR code à scanner avec ton appli bancaire.',
     },
   },
   // Boutique masquée tant qu'elle n'a ni prix ni photos : accessible par son adresse, absente des menus,
@@ -61,6 +62,14 @@ export const routes: Routes = [
     data: {
       description: 'Commande des bics Mille Idées et finance les projets des jeunes de Bruxelles : choisis ton modèle, indique la quantité, on te recontacte par mail.',
       noindex: true,
+    },
+  },
+  {
+    path: 'confidentialite',
+    component: Confidentialite,
+    title: 'Confidentialité · Mille Idées',
+    data: {
+      description: 'Ce que le site de Mille Idées fait de tes données : formulaire de contact, dons via Mollie, commandes, aucun cookie ni statistique. Tes droits.',
     },
   },
   { path: '**', component: NotFound, title: 'Page introuvable · Mille Idées', data: { noindex: true } },

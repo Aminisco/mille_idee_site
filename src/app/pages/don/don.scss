@@ -65,6 +65,12 @@
 
 .card-pay {
   p { margin-bottom: 24px; font-size: 19px; }
+
+  .privacy-note {
+    margin: 20px 0 0;
+    font-size: 15px;
+    color: var(--grey);
+  }
 }
 
 /* ---------- Coordonnées ---------- */
