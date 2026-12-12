@@ -105,8 +105,8 @@
 
 ### Task 6: Relectures et QA
 
-- [ ] **Step 1 :** reviewer, sur un modèle autre qu'Opus 5.5 et dans un contexte neuf, relit le diff complet `main...feat/mollie-donations`. Verdict attendu : « Fusionnable ».
-- [ ] **Step 2 :** auditeur-securite (contexte neuf) : aucune clé dans le dépôt ni le bundle (`grep -rE "live_|test_[A-Za-z0-9]{20,}" src dist`), lien https, CSP inchangée (un lien vers Mollie est une navigation, pas une ressource chargée), page confidentialité conforme.
+- [x] **Step 1 :** reviewer, sur un modèle autre qu'Opus 5.5 et dans un contexte neuf, relit le diff complet `main...feat/mollie-donations`. Verdict attendu : « Fusionnable ». — Sonnet, 12/12 : « Fusionnable après correctifs » (0 critique, 2 importants) ; importants traités (plan coché 017092b ; liens et texte RGPD : commit fix(legal)).
+- [x] **Step 2 :** auditeur-securite (contexte neuf) : aucune clé dans le dépôt ni le bundle (`grep -rE "live_|test_[A-Za-z0-9]{20,}" src dist`), lien https, CSP inchangée (un lien vers Mollie est une navigation, pas une ressource chargée), page confidentialité conforme. — Opus, 12/12 : « OK pour la prod après correctifs » (0 critique, 6 importants), rapport dans Notion ; I1 levé par la confirmation d'Amin, I2 à I6 corrigés (commit fix(legal)), minimum Mollie à 1 € (choix d'Amin).
 - [ ] **Step 3 :** testeur-qa sur l'aperçu : bouton visible et cliquable de 320 à 1440 px, ouverture de la page Mollie sans payer, retour, description, page confidentialité.
 
 ## Actions hors code (chacune cochée avec sa preuve)

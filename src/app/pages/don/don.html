@@ -85,8 +85,9 @@
   @if (paymentReady) {
     <section class="card-pay" aria-labelledby="card-title">
       <h2 id="card-title">Par Bancontact ou carte</h2>
-      <p>Tu passes par la page de paiement sécurisée de notre prestataire.</p>
+      <p>Le paiement se fait chez Mollie, notre prestataire : l'adresse de la page commence par <span class="nowrap">{{ paymentHost }}</span>.</p>
       <a class="btn" [href]="config.paymentLink">Payer par Bancontact ou carte</a>
+      <p class="privacy-note">Ce qu'on fait de tes données : <a routerLink="/confidentialite">Confidentialité</a>.</p>
     </section>
   }
 </div>

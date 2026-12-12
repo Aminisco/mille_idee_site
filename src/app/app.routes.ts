@@ -69,7 +69,7 @@ export const routes: Routes = [
     component: Confidentialite,
     title: 'Confidentialité · Mille Idées',
     data: {
-      description: 'Ce que le site de Mille Idées fait de tes données : un formulaire de contact, des dons via Mollie, aucun cookie ni statistique. Tes droits.',
+      description: 'Ce que le site de Mille Idées fait de tes données : formulaire de contact, dons via Mollie, commandes, aucun cookie ni statistique. Tes droits.',
     },
   },
   { path: '**', component: NotFound, title: 'Page introuvable · Mille Idées', data: { noindex: true } },

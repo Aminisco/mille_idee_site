@@ -57,6 +57,14 @@ describe('Don', () => {
       expect(link.getAttribute('href')).toBe('https://example.com/pay');
     });
 
+    it('names Mollie, the payment page address and the privacy page next to the payment button', () => {
+      const card = el.querySelector('.card-pay')!;
+      const cardText = (card.textContent ?? '').replace(/\s+/g, ' ');
+      expect(cardText).toContain('Mollie');
+      expect(cardText).toContain("l'adresse de la page commence par example.com");
+      expect(Array.from(card.querySelectorAll('a')).map(a => a.getAttribute('href'))).toContain('/confidentialite');
+    });
+
     it('has a single h1', () => {
       expect(el.querySelectorAll('h1').length).toBe(1);
     });
