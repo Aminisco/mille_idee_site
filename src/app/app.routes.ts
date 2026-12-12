@@ -49,15 +49,18 @@ export const routes: Routes = [
     component: Don,
     title: 'Faire un don · Mille Idées, asbl de jeunes à Bruxelles',
     data: {
-      description: 'Soutiens les projets des jeunes de Bruxelles : don par virement, QR code à scanner avec ton appli bancaire, ou paiement par Bancontact et carte.',
+      description: 'Soutiens les projets des jeunes de Bruxelles : don par virement ou QR code à scanner avec ton appli bancaire.',
     },
   },
+  // Boutique masquée tant qu'elle n'a ni prix ni photos : accessible par son adresse, absente des menus,
+  // du sitemap et des moteurs (noindex). À l'ouverture : retirer noindex, remettre les liens et l'entrée du sitemap.
   {
     path: 'boutique',
     component: Boutique,
     title: 'Boutique : des bics pour financer nos projets · Mille Idées',
     data: {
       description: 'Commande des bics Mille Idées et finance les projets des jeunes de Bruxelles : choisis ton modèle, indique la quantité, on te recontacte par mail.',
+      noindex: true,
     },
   },
   { path: '**', component: NotFound, title: 'Page introuvable · Mille Idées', data: { noindex: true } },

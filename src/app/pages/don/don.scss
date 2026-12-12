@@ -104,20 +104,27 @@
 }
 
 /* ---------- QR code ---------- */
+// Une colonne : le QR juste sous son titre « Ou scanne ce QR code… », les champs qui le règlent dessous.
+// Deux colonnes dès qu'il y a la place : les champs à gauche, le QR à droite.
+// Ordre visuel seulement : le QR n'est pas focusable, l'ordre du clavier ne change pas
 .qr-block {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: 32px 56px;
 }
 
-.fields {
-  flex: 1 1 280px;
-  max-width: 420px;
-}
+.fields { max-width: 420px; }
 
 .qr {
+  order: -1;
   margin: 0;
+}
+
+@media (min-width: 1000px) {
+  .qr-block { grid-template-columns: minmax(0, 420px) auto; }
+
+  .qr { order: 0; }
 }
 
 .qr-caption {

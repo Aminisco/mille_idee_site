@@ -22,4 +22,26 @@ describe('routes', () => {
       expect(xml).withContext(`sitemap entry for "${r.path}"`).toContain(`<loc>${url}</loc>`);
     }
   });
+
+  it('leaves out of the sitemap every noindex route', async () => {
+    const xml = await (await fetch('/sitemap.xml')).text();
+    const hidden = routes.filter(r => r.component && r.path && r.path !== '**' && r.data?.['noindex']);
+    expect(hidden.length).toBeGreaterThan(0);
+    for (const r of hidden) {
+      expect(xml).withContext(`sitemap entry for "${r.path}"`).not.toContain(`/${r.path}</loc>`);
+    }
+  });
+
+  it('keeps the shop route reachable by its URL but out of search engines', () => {
+    const boutique = routes.find(r => r.path === 'boutique');
+    expect(boutique?.component).withContext('route boutique').toBeDefined();
+    expect(boutique?.data?.['noindex']).toBeTrue();
+  });
+
+  it('describes /don without card or Bancontact payment', () => {
+    const description = routes.find(r => r.path === 'don')?.data?.['description'] as string | undefined;
+    expect(description).toBeTruthy();
+    expect(description).not.toMatch(/bancontact/i);
+    expect(description).not.toMatch(/carte/i);
+  });
 });

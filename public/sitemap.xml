@@ -6,5 +6,5 @@
   <url><loc>https://mille-idees.be/asbl</loc></url>
   <url><loc>https://mille-idees.be/contact</loc></url>
   <url><loc>https://mille-idees.be/don</loc></url>
-  <url><loc>https://mille-idees.be/boutique</loc></url>
+  <!-- Page boutique masquée (noindex) tant qu'elle n'a ni prix ni photos : remettre son entrée ici à l'ouverture -->
 </urlset>
