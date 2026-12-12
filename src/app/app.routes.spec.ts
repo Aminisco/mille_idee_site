@@ -38,6 +38,12 @@ describe('routes', () => {
     expect(boutique?.data?.['noindex']).toBeTrue();
   });
 
+  it('serves the privacy page as an indexable route', () => {
+    const privacy = routes.find(r => r.path === 'confidentialite');
+    expect(privacy?.component).withContext('route confidentialite').toBeDefined();
+    expect(privacy?.data?.['noindex']).toBeFalsy();
+  });
+
   it('describes /don without card or Bancontact payment', () => {
     const description = routes.find(r => r.path === 'don')?.data?.['description'] as string | undefined;
     expect(description).toBeTruthy();

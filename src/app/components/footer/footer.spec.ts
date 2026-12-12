@@ -34,6 +34,13 @@ describe('Footer', () => {
       ['/projets', '/projets#ateliers', '/asbl', '/don', '/contact']);
   });
 
+  it('links to the privacy page from the copyright line', () => {
+    const copyright = (fixture.nativeElement as HTMLElement).querySelector('.copyright')!;
+    const link = copyright.querySelector<HTMLAnchorElement>('a');
+    expect(link?.textContent?.trim()).toBe('Confidentialité');
+    expect(link?.getAttribute('href')).toBe('/confidentialite');
+  });
+
   it('does not link to the shop while it is closed', () => {
     const el = fixture.nativeElement as HTMLElement;
     const hrefs = Array.from(el.querySelectorAll<HTMLAnchorElement>('a')).map(a => a.getAttribute('href'));
