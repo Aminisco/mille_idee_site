@@ -141,4 +141,9 @@
   .lead { margin-top: 20px; font-size: 19px; }
 
   .products { padding-inline: var(--gutter); }
+
+  // Sur téléphone, l'affiche passe sous la photo : côte à côte, elle serait trop petite pour être lue
+  .product-media { grid-template-columns: minmax(0, 1fr); }
+
+  .product-poster { max-width: 300px; }
 }
