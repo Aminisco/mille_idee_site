@@ -10,3 +10,17 @@
   from = "/home"
   to = "/"
   status = 301
+
+# En-têtes de sécurité (audit du 12/12/2026). frame-ancestors / X-Frame-Options : aucun site tiers ne peut
+# afficher /don dans un cadre et y superposer un autre IBAN ou QR.
+# La CSP est d'abord en Report-Only : les violations s'affichent dans la console sans rien bloquer.
+# Une fois l'aperçu propre, renommer la clé en Content-Security-Policy.
+# 'unsafe-inline' : scripts et styles en ligne du prérendu Angular. api.emailjs.com : formulaire de contact.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.emailjs.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"

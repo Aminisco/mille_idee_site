@@ -29,9 +29,16 @@ describe('Footer', () => {
     expect(title).toBeTruthy();
     const links = Array.from(title.parentElement!.querySelectorAll<HTMLAnchorElement>('a'));
     expect(links.map(a => a.textContent?.trim())).toEqual(
-      ['Projets', 'Ateliers', "L'asbl", 'Boutique', 'Faire un don', 'Contact']);
+      ['Projets', 'Ateliers', "L'asbl", 'Faire un don', 'Contact']);
     expect(links.map(a => a.getAttribute('href'))).toEqual(
-      ['/projets', '/projets#ateliers', '/asbl', '/boutique', '/don', '/contact']);
+      ['/projets', '/projets#ateliers', '/asbl', '/don', '/contact']);
+  });
+
+  it('does not link to the shop while it is closed', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const hrefs = Array.from(el.querySelectorAll<HTMLAnchorElement>('a')).map(a => a.getAttribute('href'));
+    expect(hrefs.length).toBeGreaterThan(0);
+    expect(hrefs.filter(h => h?.startsWith('/boutique'))).toEqual([]);
   });
 
   it('links the meeting address to Google Maps in a new tab, and says so to screen readers', () => {

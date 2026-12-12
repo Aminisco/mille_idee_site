@@ -51,3 +51,6 @@ __pycache__/
 
 # Playwright MCP screenshots and logs
 /.playwright-mcp/
+
+# Claude Code local permissions (per machine, never committed)
+.claude/settings.local.json
