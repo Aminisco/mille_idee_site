@@ -23,6 +23,26 @@ describe('products', () => {
     }
   });
 
+  it('sells a single product: the blue metallic Mille Idées pen, price not set yet', () => {
+    expect(PRODUCTS.length).toBe(1);
+    expect(PRODUCTS[0].name).toBe('Bic Mille Idées bleu métallique');
+    expect(PRODUCTS[0].price).toBeNull();
+  });
+
+  it('keeps placeholders out of displayed fields', () => {
+    for (const p of PRODUCTS) {
+      expect([p.name, p.photo?.alt ?? '', p.poster?.alt ?? ''].join(' ')).not.toMatch(/TODO/i);
+    }
+  });
+
+  it('gives every poster a non-empty alt', () => {
+    for (const p of PRODUCTS) {
+      if (p.poster) {
+        expect(p.poster.alt.trim()).not.toBe('');
+      }
+    }
+  });
+
   it('formats a missing price as "Prix à venir"', () => {
     expect(formatPrice(null)).toBe('Prix à venir');
   });

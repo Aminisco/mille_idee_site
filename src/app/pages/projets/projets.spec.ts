@@ -46,11 +46,11 @@ describe('ProjectsComponent', () => {
   });
 
   it('shows a count on each filter', () => {
-    expect(filterButton('Tous').textContent).toContain('10');
+    expect(filterButton('Tous').textContent).toContain('9');
     expect(filterButton('Maraude').textContent).toContain('3');
     expect(filterButton('Financement').textContent).toContain('2');
     expect(filterButton('Sport').textContent).toContain('3');
-    expect(filterButton('Citoyen').textContent).toContain('2');
+    expect(filterButton('Citoyen').textContent).toContain('1');
   });
 
   it('filters the list and marks the active filter', () => {
@@ -63,17 +63,25 @@ describe('ProjectsComponent', () => {
     expect(el.querySelector('[aria-live]')?.textContent).toContain('3 projets affichés');
   });
 
-  it('has a workshops section with a title and two workshops, unaffected by filters', () => {
+  it('has a workshops section with a title and its workshops, unaffected by filters', () => {
     const section = el.querySelector('#ateliers')!;
     expect(section.querySelector('h2')?.textContent?.trim()).toBe('Nos ateliers');
     const titles = () => Array.from(workshopRows()).map(li => li.querySelector('h3')?.textContent?.trim());
     expect(titles()).toEqual(WORKSHOP_ITEMS.map(w => w.title));
-    const shown = dates(workshopRows());
-    expect(shown.every((d, i) => i === 0 || d <= shown[i - 1])).withContext(shown.join(' ')).toBeTrue();
 
     filterButton('Sport').click();
     fixture.detectChanges();
-    expect(workshopRows().length).toBe(2);
+    expect(workshopRows().length).toBe(WORKSHOP_ITEMS.length);
+  });
+
+  it('shows the Canada workshop period instead of a date, with no "À venir" badge', () => {
+    const row = Array.from(workshopRows()).find(li => li.querySelector('h3')?.textContent?.includes('projet Canada'))!;
+    expect(row).withContext('atelier Canada').toBeTruthy();
+    const meta = row.querySelector('.project-meta')!;
+    expect(meta.querySelector('.project-period')?.textContent?.trim()).toBe('2025-2026');
+    expect(meta.querySelector('time')).toBeNull();
+    expect(meta.querySelector('.upcoming')).toBeNull();
+    expect(meta.textContent).not.toContain('Septembre');
   });
 
   it('uses a large drawing for the project without a photo', () => {
