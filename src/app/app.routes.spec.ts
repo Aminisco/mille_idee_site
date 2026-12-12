@@ -1,4 +1,6 @@
 import { routes } from './app.routes';
+import { DONATION_CONFIG } from './config/donation';
+import { isHttpsUrl, isPlaceholder } from './config/values';
 
 describe('routes', () => {
   const indexable = routes.filter(r => r.component && !r.data?.['noindex']);
@@ -44,10 +46,10 @@ describe('routes', () => {
     expect(privacy?.data?.['noindex']).toBeFalsy();
   });
 
-  it('describes /don without card or Bancontact payment', () => {
+  it('mentions Bancontact in the /don description only when the payment link is set', () => {
     const description = routes.find(r => r.path === 'don')?.data?.['description'] as string | undefined;
     expect(description).toBeTruthy();
-    expect(description).not.toMatch(/bancontact/i);
-    expect(description).not.toMatch(/carte/i);
+    const paymentReady = !isPlaceholder(DONATION_CONFIG.paymentLink) && isHttpsUrl(DONATION_CONFIG.paymentLink);
+    expect(/bancontact/i.test(description!)).withContext(`paymentReady=${paymentReady}`).toBe(paymentReady);
   });
 });

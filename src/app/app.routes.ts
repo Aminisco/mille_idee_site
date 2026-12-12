@@ -50,7 +50,7 @@ export const routes: Routes = [
     component: Don,
     title: 'Faire un don · Mille Idées, asbl de jeunes à Bruxelles',
     data: {
-      description: 'Soutiens les projets des jeunes de Bruxelles : don par virement ou QR code à scanner avec ton appli bancaire.',
+      description: 'Soutiens les projets des jeunes de Bruxelles : don par Bancontact, carte, virement ou QR code à scanner avec ton appli bancaire.',
     },
   },
   // Boutique masquée tant qu'elle n'a ni prix ni photos : accessible par son adresse, absente des menus,
