@@ -100,8 +100,8 @@ export const PROJECTS: Project[] = [
     tag: 'sport',
     type: 'projet',
     date: '2025-12-24',
-    summary: "Atelier découverte avec l'asbl Mosaïc, ouvert à tous les niveaux.",
-    description: "Atelier découverte organisé avec l'asbl Mosaïc, ouvert à tous les niveaux.",
+    summary: "Atelier découverte avec l'ASBL Mosaïc, ouvert à tous les niveaux.",
+    description: "Atelier découverte organisé avec l'ASBL Mosaïc, ouvert à tous les niveaux.",
     photo: {
       src: 'assets/photos/boxe-atelier.webp',
       alt: 'Des jeunes enchaînent les exercices de boxe, gants aux mains, devant un mur de briques orange',

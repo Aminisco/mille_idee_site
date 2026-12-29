@@ -27,7 +27,7 @@ describe('Header', () => {
     const el = fixture.nativeElement as HTMLElement;
     const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('nav.nav a'));
     expect(links.map(a => a.textContent?.trim())).toEqual(
-      ['Projets', "L'asbl", 'Contact', 'Faire un don']);
+      ['Projets', "L'ASBL", 'Contact', 'Faire un don']);
     expect(links.map(a => a.getAttribute('href'))).toEqual(
       ['/projets', '/asbl', '/contact', '/don']);
     expect(links.map(a => a.classList.contains('btn'))).toEqual(
@@ -38,7 +38,7 @@ describe('Header', () => {
     const el = fixture.nativeElement as HTMLElement;
     const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('#mobile-nav a'));
     expect(links.map(a => a.textContent?.trim())).toEqual(
-      ['Accueil', 'Projets', "L'asbl", 'Contact', 'Faire un don']);
+      ['Accueil', 'Projets', "L'ASBL", 'Contact', 'Faire un don']);
     expect(links.map(a => a.getAttribute('href'))).toEqual(
       ['/', '/projets', '/asbl', '/contact', '/don']);
   });
