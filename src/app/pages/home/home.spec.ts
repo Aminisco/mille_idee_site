@@ -41,7 +41,7 @@ describe('Home', () => {
       .map(p => p.textContent?.replace(/\s+/g, ' ').trim());
     expect(leads.length).toBe(2);
     expect(leads[0]).toContain('si tu as une idée de projet, on le fait avec toi.');
-    expect(leads[1]).toMatch(/^L'asbl propose également un accompagnement .* fin de leur passage en institution\.$/);
+    expect(leads[1]).toMatch(/^L'ASBL propose également un accompagnement .* fin de leur passage en institution\.$/);
   });
 
   it('shows six projects, each with its photo and a sticker', () => {

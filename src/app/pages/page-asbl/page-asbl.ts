@@ -53,7 +53,7 @@ export class PageAsbl {
       name: 'Adam Ghannan',
       role: 'Animateur',
       photo: 'assets/equipe/adam.webp',
-      bio: "Animateur à l'asbl Mosaïc, avec une formation de régisseur dans l'événementiel.",
+      bio: "Animateur à l'ASBL Mosaïc, avec une formation de régisseur dans l'événementiel.",
     },
   ];
 }

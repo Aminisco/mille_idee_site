@@ -14,9 +14,9 @@ export const routes: Routes = [
     path: '',
     component: Home,
     pathMatch: 'full',
-    title: 'Mille Idées, asbl de jeunes à Bruxelles',
+    title: 'Mille Idées, ASBL de jeunes à Bruxelles',
     data: {
-      description: 'Asbl portée par les jeunes de Bruxelles : sport, art, maraudes, projets citoyens. Rendez-vous tous les samedis de 16h à 19h au Centre Benenzon, à Schaerbeek.',
+      description: 'ASBL portée par les jeunes de Bruxelles : sport, art, maraudes, projets citoyens. Rendez-vous tous les samedis de 16h à 19h au Centre Benenzon, à Schaerbeek.',
     },
   },
   // Ancienne adresse de l'accueil, redirigée en 301 par Netlify
@@ -24,7 +24,7 @@ export const routes: Routes = [
   {
     path: 'asbl',
     component: PageAsbl,
-    title: 'Qui on est · Mille Idées, asbl de jeunes à Bruxelles',
+    title: 'Qui on est · Mille Idées, ASBL de jeunes à Bruxelles',
     data: {
       description: "Lutter contre l'exclusion sociale et aider les jeunes de Bruxelles à s'affirmer comme citoyens. Ce qu'on veut, comment on travaille, et l'équipe bénévole.",
     },
@@ -40,7 +40,7 @@ export const routes: Routes = [
   {
     path: 'contact',
     component: Contact,
-    title: 'Contact · Mille Idées, asbl à Schaerbeek',
+    title: 'Contact · Mille Idées, ASBL à Schaerbeek',
     data: {
       description: 'Une question, une idée de projet ? Écris-nous, ou passe le samedi de 16h à 19h au Centre Benenzon, avenue Général Eisenhower 132, à Schaerbeek.',
     },
@@ -48,7 +48,7 @@ export const routes: Routes = [
   {
     path: 'don',
     component: Don,
-    title: 'Faire un don · Mille Idées, asbl de jeunes à Bruxelles',
+    title: 'Faire un don · Mille Idées, ASBL de jeunes à Bruxelles',
     data: {
       description: 'Soutiens les projets des jeunes de Bruxelles : don par Bancontact, carte, virement ou QR code à scanner avec ton appli bancaire.',
     },

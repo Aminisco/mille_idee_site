@@ -33,7 +33,7 @@ export class Home {
   protected readonly formatDate = formatProjectDate;
 
   protected readonly terrains = [
-    { name: 'Sport', text: "Atelier boxe anglaise avec l'asbl Mosaïc, ouvert à tous les niveaux." },
+    { name: 'Sport', text: "Atelier boxe anglaise avec l'ASBL Mosaïc, ouvert à tous les niveaux." },
     // Pas encore de projet artistique : ce texte invite à en proposer un, à remplacer dès qu'il y en a un
     { name: 'Art', text: 'Des projets artistiques à imaginer avec les jeunes. Une idée ? Écris-nous.' },
     { name: 'Humanitaire', text: 'Maraudes et repas partagés avec les sans-abris de Bruxelles.' },
@@ -51,7 +51,7 @@ export class Home {
     { src: 'assets/photos/vie/photo-groupe.webp', alt: 'Photo de groupe des jeunes et des bénévoles, le soir de la maraude', width: 1000, height: 667 },
     { src: 'assets/photos/vie/cleanwalking1.webp', alt: 'Deux jeunes remplissent un sac poubelle dans un parc à Saint-Gilles', width: 675, height: 900 },
     { src: 'assets/photos/vie/cleanwalking2.webp', alt: 'Un jeune ramasse des déchets au pied d’un arbre', width: 675, height: 900 },
-    { src: 'assets/photos/vie/boxe1.webp', alt: 'Atelier boxe anglaise avec l’asbl Mosaïc', width: 675, height: 900 },
+    { src: 'assets/photos/vie/boxe1.webp', alt: 'Atelier boxe anglaise avec l’ASBL Mosaïc', width: 675, height: 900 },
     { src: 'assets/photos/vie/boxe2.webp', alt: 'Des jeunes enchaînent les exercices de boxe, gants aux mains', width: 675, height: 900 },
     { src: 'assets/photos/vie/bonbons.webp', alt: 'Un plateau de sachets de bonbons pendant la vente dans la rue', width: 675, height: 900 },
   ];

@@ -29,7 +29,7 @@ describe('Footer', () => {
     expect(title).toBeTruthy();
     const links = Array.from(title.parentElement!.querySelectorAll<HTMLAnchorElement>('a'));
     expect(links.map(a => a.textContent?.trim())).toEqual(
-      ['Projets', 'Ateliers', "L'asbl", 'Faire un don', 'Contact']);
+      ['Projets', 'Ateliers', "L'ASBL", 'Faire un don', 'Contact']);
     expect(links.map(a => a.getAttribute('href'))).toEqual(
       ['/projets', '/projets#ateliers', '/asbl', '/don', '/contact']);
   });
