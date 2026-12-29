@@ -7,7 +7,7 @@ import { Don } from './don';
 import { EpcQr } from './epc-qr';
 
 const VALID: DonationConfig = {
-  holder: 'ASBL Mille Idées',
+  holder: 'Mille Idées ASBL',
   iban: 'BE68 5390 0754 7034',
   bic: 'GEBABEBB',
   paymentLink: 'https://example.com/pay',
@@ -48,7 +48,7 @@ describe('Don', () => {
     beforeEach(() => setup(VALID));
 
     it('shows the transfer details, the QR code and the payment link', () => {
-      expect(text()).toContain('ASBL Mille Idées');
+      expect(text()).toContain('Mille Idées ASBL');
       expect(text()).toContain('BE68 5390 0754 7034');
       expect(text()).toContain('GEBABEBB');
       expect(text()).toContain('Don + « Nom du projet si spécifique » + ton nom');
@@ -114,7 +114,7 @@ describe('Don', () => {
     it('encodes the configured IBAN, the typed amount and the donor name in the QR payload', () => {
       type('Montant (facultatif)', '12,50');
       type('Ton nom (facultatif)', 'Sarah');
-      expect(qrPayload()).toBe('BCD\n002\n1\nSCT\nGEBABEBB\nASBL Mille Idées\nBE68539007547034\nEUR12.50\n\n\nDon Sarah');
+      expect(qrPayload()).toBe('BCD\n002\n1\nSCT\nGEBABEBB\nMille Idées ASBL\nBE68539007547034\nEUR12.50\n\n\nDon Sarah');
     });
 
     it('shows "Communication" only once, right under the QR code, with the expected format', () => {
