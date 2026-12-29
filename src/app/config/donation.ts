@@ -9,7 +9,7 @@ export interface DonationConfig {
 }
 
 export const DONATION_CONFIG: DonationConfig = {
-  holder: 'ASBL Mille Idées',
+  holder: 'Mille Idées ASBL',
   iban: 'BE94 3632 8315 0114', // IBAN du compte de l'asbl, espaces acceptés
   bic: 'BBRUBEBB',
   // Lien de paiement Mollie (tableau de bord), réutilisable, montant libre : aucune clé d'API dans le site

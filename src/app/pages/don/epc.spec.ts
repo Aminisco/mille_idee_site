@@ -82,24 +82,24 @@ describe('buildEpcPayload', () => {
   it('builds a full payload', () => {
     expect(
       buildEpcPayload({
-        name: 'ASBL Mille Idées',
+        name: 'Mille Idées ASBL',
         iban: 'BE68 5390 0754 7034',
         bic: 'GEBABEBB',
         amount: 20,
         remittance: 'Don Sarah',
       }),
-    ).toBe('BCD\n002\n1\nSCT\nGEBABEBB\nASBL Mille Idées\nBE68539007547034\nEUR20.00\n\n\nDon Sarah');
+    ).toBe('BCD\n002\n1\nSCT\nGEBABEBB\nMille Idées ASBL\nBE68539007547034\nEUR20.00\n\n\nDon Sarah');
   });
 
   it('builds a payload without bic nor amount', () => {
-    expect(buildEpcPayload({ name: 'ASBL Mille Idées', iban: 'BE68539007547034', remittance: 'Don' })).toBe(
-      'BCD\n002\n1\nSCT\n\nASBL Mille Idées\nBE68539007547034\n\n\n\nDon',
+    expect(buildEpcPayload({ name: 'Mille Idées ASBL', iban: 'BE68539007547034', remittance: 'Don' })).toBe(
+      'BCD\n002\n1\nSCT\n\nMille Idées ASBL\nBE68539007547034\n\n\n\nDon',
     );
   });
 
   it('truncates the remittance to 140 characters', () => {
     const lines = buildEpcPayload({
-      name: 'ASBL Mille Idées',
+      name: 'Mille Idées ASBL',
       iban: 'BE68539007547034',
       remittance: 'D'.repeat(200),
     }).split('\n');
@@ -112,14 +112,14 @@ describe('buildEpcPayload', () => {
   });
 
   it('encodes a valid BIC in upper case and omits an invalid one', () => {
-    const base = { name: 'ASBL Mille Idées', iban: 'BE68539007547034' };
+    const base = { name: 'Mille Idées ASBL', iban: 'BE68539007547034' };
     expect(buildEpcPayload({ ...base, bic: 'geba bebb' }).split('\n')[4]).toBe('GEBABEBB');
     expect(buildEpcPayload({ ...base, bic: 'GEB@' }).split('\n')[4]).toBe('');
   });
 
   it('cleans the remittance and keeps a 70-character donor name under 331 bytes', () => {
     const p = buildEpcPayload({
-      name: 'ASBL Mille Idées',
+      name: 'Mille Idées ASBL',
       iban: 'BE68539007547034',
       bic: 'GEBABEBB',
       amount: 999999999.99,

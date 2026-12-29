@@ -26,6 +26,6 @@ describe('DONATION_CONFIG', () => {
   });
 
   it('names the holder', () => {
-    expect(DONATION_CONFIG.holder).toBe('ASBL Mille Idées');
+    expect(DONATION_CONFIG.holder).toBe('Mille Idées ASBL');
   });
 });
